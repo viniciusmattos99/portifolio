@@ -14,7 +14,7 @@
 | 5 | Média | CORS liberado para qualquer origem | Corrigido (exige `ALLOWED_ORIGINS`) |
 | 6 | Média | Risco de injeção de cabeçalho de e-mail (CRLF) via `Reply-To` | Corrigido |
 | 7 | Média | Log do objeto de erro inteiro do SMTP | Corrigido |
-| 8 | Média | CV com telefone e CEP em `assets/docs/`, que seria publicado | Mitigado (pasta no `.gitignore`) |
+| 8 | Média | CV com telefone e CEP em `assets/docs/`, que seria publicado | Mitigado (pasta ignorada localmente) |
 | 9 | Média | Formulário registrava vários listeners de envio e usava `alert()` | Corrigido |
 | 10 | Baixa | Faltavam cabeçalhos de segurança; `X-Powered-By` exposto | Corrigido |
 | 11 | Baixa | Pasta `public/` servida sem necessidade; dependências não usadas (`googleapis`, `body-parser`) | Corrigido |
@@ -69,7 +69,7 @@ O e-mail do visitante entrava cru no cabeçalho `Reply-To`. Com `\r\n` no valor,
 ### 8. Dados pessoais no CV (Média)
 `assets/docs/CV_Vinícius_Mattos.pdf` contém telefone, CEP e e-mail pessoal. Se fosse commitado num repositório público, ficaria exposto e indexável.
 **Correção:**
-- `assets/docs/` entrou no `.gitignore`;
+- `assets/docs/` é ignorada via `.git/info/exclude` (regra local, não versionada);
 - o site não exibe telefone, endereço nem e-mail: o contato é feito pelo formulário, LinkedIn e GitHub.
 
 Se quiser oferecer o CV para download, publique uma versão sem telefone e endereço.
