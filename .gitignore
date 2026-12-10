@@ -137,3 +137,9 @@ dist
 # Vite logs files
 vite.config.js.timestamp-*
 vite.config.ts.timestamp-*
+
+# Instruções locais do Claude Code (não versionar)
+CLAUDE.md
+
+# Documentos pessoais (CV contém telefone e endereço)
+assets/docs/

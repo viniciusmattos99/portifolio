@@ -1,9 +1,36 @@
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--gap);
+}
+
 .cards {
-    width:100%;
-    max-width:400px;
-    height: 200px;
-    border-radius: 2%;
-    padding: 10px;
-    background-color: #7B91C9;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  padding: 3rem;
+  border-radius: 6px;
+  background-color: #7B91C9;
+  color: var(--primary-color);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  transition: transform 300ms ease-in-out;
+}
+
+.cards:hover {
+  transform: translateY(-0.4rem);
+}
+
+.cards h3 {
+  margin-bottom: 1rem;
+}
+
+.cards .period {
+  color: var(--primary-color);
+}
+
+.cards p:last-child {
+  margin-bottom: 0;
+}
+
+@media (max-width: 800px) {
+  .cards-grid {
+    grid-template-columns: 1fr;
+  }
 }

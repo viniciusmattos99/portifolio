@@ -3,15 +3,24 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Vin&iacutecius Mattos</title>
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://portifolio-x43c.onrender.com http://localhost:3000; form-action 'self'; base-uri 'self'; object-src 'none'"
+    />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta
+      name="description"
+      content="Vinícius Mattos — Analista de Sistemas e Desenvolvedor, pós-graduado em Engenharia de Software. C#, .NET, Node.js, VB6 e Oracle PL/SQL."
+    />
+    <title>Vinícius Mattos | Analista de Sistemas</title>
     <link rel="icon" type="image/x-icon" href="assets/img/VINICIUS-MATTOS.ico" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@900&family=Open+Sans:ital,wght@0,400;0,700;1,400&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;900&family=Open+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap"
       rel="stylesheet"
     />
-    
-    <link rel="stylesheet" href="https://www.w3schools.com/w3css/5/w3.css">
+
     <link rel="stylesheet" href="assets/css/variables.css" />
     <link rel="stylesheet" href="assets/css/elements.css" />
     <link rel="stylesheet" href="assets/css/classes.css" />
@@ -22,214 +31,278 @@
   </head>
 
   <body>
-    <input
-      id="close-menu"
-      class="close-menu"
-      type="checkbox"
-      aria-label="Close menu"
-      role="button"
-    />
-    <label class="close-menu-label" for="close-menu" title="close menu"></label>
-    <aside class="menu white-bg">
+    <input id="close-menu" class="close-menu" type="checkbox" aria-label="Abrir menu" />
+    <label class="close-menu-label" for="close-menu" title="Menu"></label>
+    <header class="menu white-bg">
       <div class="main-content menu-content">
-        <h1 onclick="getElementById('close-menu').checked = false;">
-          <a href="#home">Vin&iacutecius Mattos</a>
-        </h1>
-        <nav>
-          <ul onclick="getElementById('close-menu').checked = false;">
+        <p class="menu-logo"><a href="#home">Vinícius Mattos</a></p>
+        <nav aria-label="Navegação principal">
+          <ul>
             <li><a href="#sobre">Sobre</a></li>
-            <li><a href="#curriculo">Experiência</a></li>
+            <li><a href="#experiencia">Experiência</a></li>
+            <li><a href="#competencias">Competências</a></li>
             <li><a href="#formacao">Formação</a></li>
-            <!-- <li><a href="#projetos">Projetos</a></li> -->
             <li><a href="#contato">Contato</a></li>
           </ul>
         </nav>
       </div>
-    </aside>
+    </header>
 
     <div class="menu-spacing"></div>
 
-    <section id="home" class="sobre main-bg section">
-      <div class="main-content sobre-content">
-        <div class="sobre-text-content">
-          <h4>Ol&aacute, eu sou Vin&iacutecius</h4>
-          <p>
-           Desenvolvedor Full Stack 
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <section id="sobre" class="white-bg section">
-      <div class="main-content top3-content">
-        <h4>Sobre Mim</h4>
-        <p>
-          Sou um desenvolvedor Full Stack com 3 anos de experiência na área,
-          atuando principalmente com tecnologias como React, Node.js,
-          TypeScript, JavaScript, HTML, CSS e Oracle PLSQL. Minha experiência inclui
-          o desenvolvimento de aplicações web, integração com APIs e
-          resolução de problemas técnicos. Estou sempre aberto a
-          aprender e crescer profissionalmente e em busca de
-          novos desafios na área de desenvolvimento de software.
-        </p>
-      </div>
-    </section>
-
-    <section id="curriculo" class="curriculo main-bg section">
-      <div class="main-content curriculo-content">
-        <h4 class="grid-main-heading">Experiência Profissional</h4>
-          </br>
-          <div class="timeline">
-            <div class="conteudo left">
-              <div class="content">
-                <h6 class="timeline-color">Software Developer (11/2022 - momento)</h6>
-                <p class="enterprise-color">
-                  <strong>Senior Mega</strong>
-                </p>
-              </div>
-            </div>
-            <div class="conteudo right">
-              <div class="content">
-                <h6 class="timeline-color">Desenvolvedor Full Stack (10/2021 - 10/2022)</h6>
-                <p class="enterprise-color">
-                  <strong>Dnaxis Informática</strong>
-                </p>
-              </div>
-            </div>
-            <div class="conteudo left">
-              <div class="content">
-                <h6 class="timeline-color">Técnico de Suporte (11/2016 - 10/2021)</h6>
-                <p class="enterprise-color">
-                  <strong>Dnaxis Informática</strong>
-                </p>
-              </div>
-            </div>
-            <div class="conteudo right">
-              <div class="content">
-                <h6 class="timeline-color">Professor de Desenho Técnico Mecânico 2D/3D (03/2016 - 08/2016)</h6>                
-                <p class="enterprise-color">
-                  <strong>MicroPro</strong>
-                </p>
-              </div>
-            </div>
-            <div class="conteudo left">
-              <div class="content">
-                <h6 class="timeline-color">Desenhista Projetista (01/2011 - 01/2016)</h6>
-                <p class="enterprise-color">
-                  <strong>Metal Linea</strong>
-                </p>
-              </div>
-            </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="formacao" class="formacao white-bg section">
-      <div class="main-content formacao-content">
-        <h4 class="grid-main-heading">Formação Acadêmica</h4>
-        <p class="grid-description"></p>
-        <div class="grid">
-        <article>
-          <div class="w3-container">
-            <div class="w3-card-4 w3-center cards">
-            <h6>Graduação em Ciência da Computação (01/2019 - 07/2024)</h6>
-              <div class="w3-container w3-center">
-                <p>Cruzeiro do Sul (CEUNSP – Salto/SP)</p>
-              </div>
+    <main>
+      <!-- HERO -->
+      <section id="home" class="hero main-bg">
+        <div class="main-content hero-content">
+          <div class="hero-text">
+            <p class="eyebrow">Olá, eu sou</p>
+            <h1>Vinícius Mattos</h1>
+            <p class="hero-role">Analista de Sistemas · Pós-graduado em Engenharia de Software</p>
+            <p class="hero-summary">
+              Mais de 6 anos em TI desenvolvendo, mantendo e evoluindo sistemas com
+              C#, ASP.NET Core, Node.js, VB6 e Oracle PL/SQL — de ERPs e APIs REST a
+              soluções para processos industriais.
+            </p>
+            <div class="hero-actions">
+              <a class="btn btn-light" href="#contato">Fale comigo</a>
+              <a class="btn btn-outline" href="https://www.linkedin.com/in/vin%C3%ADciusmattos" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+              <a class="btn btn-outline" href="https://github.com/viniciusmattos99" target="_blank" rel="noopener noreferrer">GitHub</a>
             </div>
           </div>
-        </article>
-        <article>
-          <div class="w3-container">
-            <div class="w3-card-4 w3-center cards">
-            <h6>Pós-graduação em Engenharia de Software (10/2024 - Em Andamento)</h6>
-              <div class="w3-container w3-center">
-                <p>PUC Minas EAD</p>
-              </div>
-            </div>
+          <div class="hero-img">
+            <img src="assets/img/profile.JPEG" alt="Foto de Vinícius Mattos" width="320" height="320" />
           </div>
-        </article>
-      </div>
-      </div>
-    </section>
-
-    <!-- <section id="projetos" class="curriculo white-bg section">
-      <div class="main-content curriculo-content">
-        <h4 class="grid-main-heading">Projetos</h4>
-        <p class="grid-description">Em construção.</p>
-      </div>
-    </section> -->
-
-    <section id="contato" class="sobre main-bg section">
-      <div class="main-content sobre-content">
-        <div class="sobre-text-content">
-          <h3>Contato</h3>
         </div>
-        <div class="contato-form">
-          <form action="" id="form" method="POST" onsubmit="return validaFormulario()">
-            <fieldset class="form-grid">
-              <div class="form-group">
-                <label for="first-name">Nome</label>
-                <input
-                  type="text"
-                  name="name"
-                  id="name"
-                  placeholder="Nome"
-                  required
-                />
-              </div>
-  
-              <div class="form-group">
-                <label for="email">E-mail</label>
-                <input
-                  type="email"
-                  name="email"
-                  id="email"
-                  placeholder="seu@email.com"
-                  required
-                  oninput="validaFormulario()"
-                />
-                 <span id="emailFeedback" style="color: red;"></span>
-              </div>
-  
-              <div class="form-group full-width">
-                <label for="message">Mensagem</label>
-                <textarea
-                  name="message"
-                  id="message"
-                  cols="30"
-                  rows="10"
-                  placeholder="Mensagem"
-                  required
-                ></textarea>
-              </div>
-              <div class="form-group full-width">
-                <button type="submit">Enviar</button>
-              </div>
-            </fieldset>
+      </section>
+
+      <!-- SOBRE -->
+      <section id="sobre" class="white-bg section">
+        <div class="main-content">
+          <h2 class="section-title">Sobre mim</h2>
+          <div class="sobre-grid">
+            <div class="sobre-text">
+              <p>
+                Sou profissional de TI com experiência em desenvolvimento, manutenção e
+                evolução de sistemas, atuando com <strong>C#</strong>, <strong>ASP.NET Core</strong>,
+                <strong>Node.js</strong>, <strong>VB6</strong> e <strong>Oracle PL/SQL</strong>. Tenho
+                conhecimentos em programação orientada a objetos, APIs REST, bancos de dados
+                relacionais, Crystal Reports e desenvolvimento de soluções para processos industriais.
+              </p>
+              <p>
+                Tenho vivência com metodologias ágeis (Scrum e Kanban) e estou em constante
+                evolução na área de <strong>Inteligência Artificial</strong>, com foco em IA generativa,
+                desenvolvimento de agentes inteligentes e integração de LLMs em aplicações
+                utilizando C# e Ollama.
+              </p>
+            </div>
+            <ul class="facts">
+              <li><span class="fact-number">6+</span><span>anos de experiência em TI</span></li>
+              <li><span class="fact-number">Pós</span><span>em Engenharia de Software (PUC Minas)</span></li>
+              <li><span class="fact-number">ES · EN</span><span>Espanhol avançado · Inglês intermediário</span></li>
+              <li><span class="fact-number">SP</span><span>Salto/SP · disponível para mudança</span></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- EXPERIÊNCIA -->
+      <section id="experiencia" class="main-bg section">
+        <div class="main-content">
+          <h2 class="section-title">Experiência profissional</h2>
+          <ol class="timeline">
+            <li class="conteudo left">
+              <article class="content">
+                <p class="period">fev/2026 — atual</p>
+                <h3 class="timeline-color">Analista de Sistemas Pleno</h3>
+                <p class="enterprise-color">York Indústria e Comércio de Produtos Plásticos · Salto/SP</p>
+                <p>
+                  Desenvolvimento e manutenção de sistemas em VB6, com novas funcionalidades e suporte
+                  aos processos industriais das áreas de Engenharia, Laboratórios de Qualidade,
+                  Desenvolvimento e Produção. Relatórios em Crystal Reports e rotinas em Oracle PL/SQL
+                  (packages, procedures, functions e triggers).
+                </p>
+                <ul class="tags">
+                  <li>VB6</li><li>Oracle PL/SQL</li><li>Crystal Reports</li>
+                </ul>
+              </article>
+            </li>
+            <li class="conteudo right">
+              <article class="content">
+                <p class="period">nov/2022 — fev/2026</p>
+                <h3 class="timeline-color">Software Developer</h3>
+                <p class="enterprise-color">Senior Sistemas · Itu/SP</p>
+                <p>
+                  Desenvolvimento com foco em APIs REST e integrações com serviços externos. Criação e
+                  otimização de rotinas Oracle PL/SQL, customizações no Mega ERP e em portais Web, e
+                  participação em iniciativas de melhoria contínua da engenharia e produto.
+                </p>
+                <ul class="tags">
+                  <li>Node.js</li><li>Oracle PL/SQL</li><li>C#</li><li>Delphi</li>
+                  <li>Crystal Reports</li><li>Git / Bitbucket</li><li>Kanban</li>
+                </ul>
+              </article>
+            </li>
+            <li class="conteudo left">
+              <article class="content">
+                <p class="period">out/2021 — nov/2022</p>
+                <h3 class="timeline-color">Desenvolvedor Full Stack Júnior</h3>
+                <p class="enterprise-color">DNAXIS Informática · Indaiatuba/SP</p>
+                <p>
+                  Soluções web full stack com código limpo e reutilizável, seguindo SOLID. Atuação em
+                  todo o ciclo de vida do software — requisitos, prototipagem, desenvolvimento e
+                  refatoração de legados — com integração a bancos relacionais e serviços em nuvem.
+                </p>
+                <ul class="tags">
+                  <li>PostgreSQL</li><li>SQL Server</li><li>AWS</li><li>Git</li><li>Scrum / Kanban</li>
+                </ul>
+              </article>
+            </li>
+            <li class="conteudo right">
+              <article class="content">
+                <p class="period">nov/2016 — out/2021</p>
+                <h3 class="timeline-color">Técnico de Suporte</h3>
+                <p class="enterprise-color">DNAXIS Informática · Indaiatuba/SP</p>
+                <p>
+                  Suporte ao ERP do setor tintométrico por telefone, chat e acesso remoto. Resolução de
+                  problemas, abertura de chamados, encaminhamento de melhorias ao time de produto e
+                  criação de documentação dos processos.
+                </p>
+                <ul class="tags">
+                  <li>ERP</li><li>Atendimento</li><li>Documentação</li>
+                </ul>
+              </article>
+            </li>
+            <li class="conteudo left">
+              <article class="content">
+                <p class="period">mar/2016 — out/2016</p>
+                <h3 class="timeline-color">Professor de Desenho Técnico Mecânico 2D/3D</h3>
+                <p class="enterprise-color">MicroPro · Indaiatuba/SP</p>
+                <p>
+                  Aulas de desenho técnico mecânico para cursos técnicos, com material didático prático,
+                  metodologias ativas e interpretação de normas técnicas (ISO, ABNT).
+                </p>
+                <ul class="tags">
+                  <li>AutoCAD</li><li>Autodesk Inventor</li><li>SolidWorks</li>
+                </ul>
+              </article>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- COMPETÊNCIAS -->
+      <section id="competencias" class="white-bg section">
+        <div class="main-content">
+          <h2 class="section-title">Competências</h2>
+          <div class="skills-grid">
+            <article class="skill-group">
+              <h3>Back-end</h3>
+              <ul class="tags tags-dark">
+                <li>C#</li><li>.NET / .NET Core</li><li>ASP.NET</li><li>Node.js</li>
+                <li>VB6</li><li>Delphi</li><li>PHP</li><li>APIs REST</li>
+              </ul>
+            </article>
+            <article class="skill-group">
+              <h3>Banco de dados &amp; relatórios</h3>
+              <ul class="tags tags-dark">
+                <li>Oracle PL/SQL</li><li>PostgreSQL</li><li>SQL Server</li><li>Crystal Reports</li>
+              </ul>
+            </article>
+            <article class="skill-group">
+              <h3>Front-end</h3>
+              <ul class="tags tags-dark">
+                <li>React</li><li>TypeScript</li><li>JavaScript</li><li>HTML</li><li>CSS</li>
+              </ul>
+            </article>
+            <article class="skill-group">
+              <h3>Cloud, IA &amp; práticas</h3>
+              <ul class="tags tags-dark">
+                <li>AWS</li><li>IA generativa</li><li>LLMs / Ollama</li><li>Git</li>
+                <li>Scrum</li><li>Kanban</li><li>SOLID</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- FORMAÇÃO -->
+      <section id="formacao" class="main-bg section">
+        <div class="main-content">
+          <h2 class="section-title">Formação acadêmica</h2>
+          <div class="cards-grid">
+            <article class="cards">
+              <p class="period">out/2024 — abr/2026</p>
+              <h3>Pós-graduação em Engenharia de Software</h3>
+              <p>PUC Minas (EAD)</p>
+            </article>
+            <article class="cards">
+              <p class="period">jan/2018 — jul/2024</p>
+              <h3>Bacharelado em Ciência da Computação</h3>
+              <p>Cruzeiro do Sul — CEUNSP · Salto/SP</p>
+            </article>
+          </div>
+          <h3 class="subsection-title">Idiomas</h3>
+          <ul class="tags">
+            <li>Português — nativo</li><li>Espanhol — avançado</li><li>Inglês — intermediário</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- CONTATO -->
+      <section id="contato" class="white-bg section">
+        <div class="main-content contato-content">
+          <div class="contato-intro">
+            <h2 class="section-title">Contato</h2>
+            <p>
+              Tem uma oportunidade ou projeto em mente? Envie uma mensagem pelo formulário
+              ou me encontre nas redes abaixo.
+            </p>
+            <ul class="contato-links">
+              <li><a href="https://www.linkedin.com/in/vin%C3%ADciusmattos" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></li>
+              <li><a href="https://github.com/viniciusmattos99" target="_blank" rel="noopener noreferrer">GitHub ↗</a></li>
+            </ul>
+          </div>
+
+          <form id="form" class="contato-form" novalidate>
+            <div class="form-group">
+              <label for="name">Nome</label>
+              <input type="text" name="name" id="name" placeholder="Seu nome" autocomplete="name" minlength="2" maxlength="100" required />
+              <span class="field-error" id="nameError" aria-live="polite"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="email">E-mail</label>
+              <input type="email" name="email" id="email" placeholder="seu@email.com" autocomplete="email" maxlength="254" required />
+              <span class="field-error" id="emailError" aria-live="polite"></span>
+            </div>
+
+            <div class="form-group full-width">
+              <label for="message">Mensagem</label>
+              <textarea name="message" id="message" rows="7" placeholder="Escreva sua mensagem" minlength="10" maxlength="5000" required></textarea>
+              <span class="field-error" id="messageError" aria-live="polite"></span>
+            </div>
+
+            <!-- Honeypot anti-spam: invisível para pessoas -->
+            <div class="hp-field" aria-hidden="true">
+              <label for="website">Não preencha este campo</label>
+              <input type="text" name="website" id="website" tabindex="-1" autocomplete="off" />
+            </div>
+
+            <div class="form-group full-width form-actions">
+              <button type="submit" id="submitBtn" class="btn btn-dark">Enviar mensagem</button>
+              <p id="formStatus" class="form-status" role="status" aria-live="polite"></p>
+            </div>
           </form>
-          <!-- <p id="response"></p> -->
         </div>
-      </div>
-    </section>
+      </section>
+    </main>
 
-    <footer id="footer" class="footer white-bg">
-      <p id="copy"></p>
-      <script>
-        const d = new Date();
-        let year = d.getFullYear();
-        let copy;
-        copy = "&copy " + year + " Vin&iacutecius Mattos";
-        document.getElementById("copy").innerHTML = copy;
-      </script>
+    <footer class="footer main-bg">
+      <p>&copy; <span id="year"></span> Vinícius Mattos</p>
     </footer>
-    <a class="back-to-top" id="backBtn" href="#">➤</a>
-    
-    <!--script-->
-    <script>
-      window.onscroll = function() {scrollFunction()};
-    </script>
-    
+
+    <a class="back-to-top" id="backBtn" href="#home" aria-label="Voltar ao topo">➤</a>
+
     <script src="assets/js/funcoes.js"></script>
   </body>
 </html>

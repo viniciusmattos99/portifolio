@@ -8,13 +8,6 @@
   background-position: center center;
   color: var(--white-color);
 }
-.contato-bg {
-  /* background-image: url('../img/contato.png'); */
-  background-size: cover;
-  background-position: center center;
-  color: var(--white-color);
-}
-
 .white-bg {
   background: var(--white-color);
   color: var(--primary-color);
@@ -23,11 +16,27 @@
 .main-content {
   max-width: 120rem;
   margin: 0 auto;
-  padding: 10rem var(--gap);
+  padding: 9rem var(--gap);
 }
 
-.section {
-  min-height: 100vh;
+.section-title {
+  margin-bottom: 4rem;
+  position: relative;
+  padding-bottom: 1.6rem;
+}
+
+.section-title::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 8rem;
+  height: 0.4rem;
+  background: #7B91C9;
+}
+
+.subsection-title {
+  margin: 5rem 0 2rem;
 }
 
 .menu-spacing {
@@ -37,4 +46,5 @@
 body .full-width {
   width: 100%;
   flex: 1 1 100%;
+  grid-column: 1 / -1;
 }
