@@ -43,8 +43,6 @@ npm test                # testes unitários (node:test)
 | `TRUST_PROXY` | `true` atrás de proxy (Render) |
 | `RATE_LIMIT_MAX` / `RATE_LIMIT_WINDOW_MS` | Envios por IP por janela (padrão: 5 / 15 min) |
 
-O arquivo `.env` não é versionado (está no `.gitignore`).
-
 ## Licença
 
 GPL-3.0 — ver [LICENSE](LICENSE).
