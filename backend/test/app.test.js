@@ -174,3 +174,28 @@ test("rotas desconhecidas retornam 404 JSON", async () => {
     assert.equal(res.status, 404);
   });
 });
+
+test("preflight OPTIONS libera a origem configurada", async () => {
+  await withServer({}, async ({ url }) => {
+    const res = await fetch(`${url}/enviarEmail`, {
+      method: "OPTIONS",
+      headers: {
+        Origin: ORIGIN,
+        "Access-Control-Request-Method": "POST",
+        "Access-Control-Request-Headers": "content-type",
+      },
+    });
+    assert.equal(res.status, 204);
+    assert.equal(res.headers.get("access-control-allow-origin"), ORIGIN);
+    assert.match(res.headers.get("access-control-allow-methods"), /POST/);
+  });
+});
+
+test("registra no log a origem recusada", async () => {
+  const warned = [];
+  const logger = { error() {}, warn: (msg) => warned.push(msg) };
+  await withServer({ logger }, async ({ url }) => {
+    await post(url, validBody, { Origin: "https://outro.example" });
+    assert.ok(warned.some((m) => m.includes("https://outro.example")));
+  });
+});

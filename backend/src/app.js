@@ -5,6 +5,7 @@ const cors = require("cors");
 const { validateContact } = require("./validation");
 const { createRateLimiter } = require("./rateLimit");
 const { buildMail } = require("./mailer");
+const { normalizeOrigin } = require("./config");
 
 /**
  * Cria a aplicação Express. O transporter é injetado para permitir testes
@@ -32,9 +33,11 @@ function createApp({ config, transporter, logger = console }) {
   app.use(
     cors({
       origin(origin, callback) {
-        if (!origin || config.allowedOrigins.includes(origin)) {
+        if (!origin || config.allowedOrigins.includes(normalizeOrigin(origin))) {
           return callback(null, true);
         }
+        // Ajuda a diagnosticar ALLOWED_ORIGINS mal configurado (a origem não é sensível).
+        logger.warn(`CORS: origem recusada ${String(origin).slice(0, 200)}`);
         return callback(null, false);
       },
       methods: ["POST"],

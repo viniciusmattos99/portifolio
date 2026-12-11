@@ -11,6 +11,21 @@ function parseList(value) {
     .filter(Boolean);
 }
 
+/**
+ * Normaliza uma origem para comparação: remove aspas, espaços, barras finais
+ * e caminhos, e converte para minúsculas ("https://Site.app/" -> "https://site.app").
+ */
+function normalizeOrigin(value) {
+  const cleaned = String(value || "")
+    .trim()
+    .replace(/^["']|["']$/g, "");
+  try {
+    return new URL(cleaned).origin.toLowerCase();
+  } catch {
+    return cleaned.replace(/\/+$/, "").toLowerCase();
+  }
+}
+
 function loadConfig(env = process.env) {
   const missing = ["EMAIL_USER", "EMAIL_PASS"].filter((key) => !env[key]);
   if (missing.length > 0) {
@@ -25,7 +40,7 @@ function loadConfig(env = process.env) {
     emailPass: env.EMAIL_PASS,
     emailTo: env.EMAIL_TO || env.EMAIL_USER,
     smtpService: env.SMTP_SERVICE || "iCloud",
-    allowedOrigins: parseList(env.ALLOWED_ORIGINS),
+    allowedOrigins: parseList(env.ALLOWED_ORIGINS).map(normalizeOrigin),
     // Necessário atrás de proxy (Render) para obter o IP real no rate limit.
     trustProxy: env.TRUST_PROXY === "true" ? 1 : false,
     rateLimitWindowMs: Number(env.RATE_LIMIT_WINDOW_MS) || 15 * 60 * 1000,
@@ -33,4 +48,4 @@ function loadConfig(env = process.env) {
   };
 }
 
-module.exports = { loadConfig, parseList };
+module.exports = { loadConfig, parseList, normalizeOrigin };
