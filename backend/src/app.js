@@ -86,7 +86,7 @@ function createApp({ config, transporter, logger = console }) {
         await transporter.sendMail(buildMail(result.data, config));
         return res.status(200).json({ message: "Mensagem enviada com sucesso!" });
       } catch (error) {
-        // Registra só código/mensagem: o objeto de erro do SMTP pode conter
+        // Registra só código/mensagem: o erro do provedor de e-mail pode conter
         // dados da conexão e da mensagem do visitante.
         logger.error("Falha ao enviar e-mail:", error && (error.code || error.message));
         return res

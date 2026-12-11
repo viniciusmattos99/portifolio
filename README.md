@@ -29,7 +29,7 @@ SECURITY-AUDIT.md   Auditoria de segurança e ações pendentes
 
 ```bash
 cd backend
-cp .env.example .env    # preencha as credenciais SMTP e ALLOWED_ORIGINS
+cp .env.example .env    # preencha RESEND_API_KEY, EMAIL_TO e ALLOWED_ORIGINS
 npm install
 npm run dev             # ou: npm start
 npm test                # testes unitários (node:test)
@@ -37,8 +37,9 @@ npm test                # testes unitários (node:test)
 
 | Variável | Descrição |
 |----------|-----------|
-| `EMAIL_USER` / `EMAIL_PASS` | Conta SMTP (iCloud: use uma senha de app) — **obrigatórias** |
-| `EMAIL_TO` | Destinatário (padrão: `EMAIL_USER`) |
+| `RESEND_API_KEY` | Chave da API do [Resend](https://resend.com), usada no envio — **obrigatória** |
+| `EMAIL_TO` | Destinatário; sem domínio verificado no Resend, deve ser o e-mail da conta Resend — **obrigatória** |
+| `EMAIL_FROM` | Remetente (padrão: `Portfólio <onboarding@resend.dev>`) |
 | `ALLOWED_ORIGINS` | Origens liberadas no CORS, separadas por vírgula |
 | `TRUST_PROXY` | `true` atrás de proxy (Render) |
 | `RATE_LIMIT_MAX` / `RATE_LIMIT_WINDOW_MS` | Envios por IP por janela (padrão: 5 / 15 min) |

@@ -27,7 +27,7 @@ function normalizeOrigin(value) {
 }
 
 function loadConfig(env = process.env) {
-  const missing = ["EMAIL_USER", "EMAIL_PASS"].filter((key) => !env[key]);
+  const missing = ["RESEND_API_KEY", "EMAIL_TO"].filter((key) => !env[key]);
   if (missing.length > 0) {
     throw new Error(
       `Variáveis de ambiente obrigatórias ausentes: ${missing.join(", ")}`
@@ -36,10 +36,11 @@ function loadConfig(env = process.env) {
 
   return {
     port: Number(env.PORT) || 3000,
-    emailUser: env.EMAIL_USER,
-    emailPass: env.EMAIL_PASS,
-    emailTo: env.EMAIL_TO || env.EMAIL_USER,
-    smtpService: env.SMTP_SERVICE || "iCloud",
+    resendApiKey: env.RESEND_API_KEY,
+    emailTo: env.EMAIL_TO.trim(),
+    // Sem domínio verificado no Resend, use o remetente de testes: ele só
+    // entrega para o e-mail da própria conta Resend (que deve ser o EMAIL_TO).
+    emailFrom: (env.EMAIL_FROM || "Portfólio <onboarding@resend.dev>").trim(),
     allowedOrigins: parseList(env.ALLOWED_ORIGINS).map(normalizeOrigin),
     // Necessário atrás de proxy (Render) para obter o IP real no rate limit.
     trustProxy: env.TRUST_PROXY === "true" ? 1 : false,

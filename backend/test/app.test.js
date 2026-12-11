@@ -7,8 +7,8 @@ const { createApp } = require("../src/app");
 const ORIGIN = "https://portfolio.example";
 
 const baseConfig = {
-  emailUser: "dono@example.com",
-  emailPass: "nao-usado",
+  resendApiKey: "re_nao_usado",
+  emailFrom: "Portfólio <onboarding@resend.dev>",
   emailTo: "dono@example.com",
   allowedOrigins: [ORIGIN],
   trustProxy: false,
@@ -29,7 +29,7 @@ function fakeTransporter({ fail = false } = {}) {
     async sendMail(mail) {
       if (fail) {
         const error = new Error("auth failed for dono@example.com / senha");
-        error.code = "EAUTH";
+        error.code = "RESEND_401";
         throw error;
       }
       sent.push(mail);
@@ -71,9 +71,10 @@ test("envia e-mail com dados válidos", async () => {
     assert.equal(res.status, 200);
     assert.equal(transporter.sent.length, 1);
     const mail = transporter.sent[0];
-    assert.equal(mail.to, "dono@example.com");
-    assert.equal(mail.from, "dono@example.com");
-    assert.deepEqual(mail.replyTo, { name: "Maria Silva", address: "maria@example.com" });
+    assert.deepEqual(mail.to, ["dono@example.com"]);
+    assert.equal(mail.from, "Portfólio <onboarding@resend.dev>");
+    assert.equal(mail.reply_to, "maria@example.com");
+    assert.match(mail.text, /Nome: Maria Silva/);
     assert.match(mail.text, /Olá, gostaria/);
   });
 });
@@ -121,7 +122,7 @@ test("rejeita corpo acima de 10kb", async () => {
   });
 });
 
-test("falha de SMTP retorna 502 genérico e não vaza detalhes", async () => {
+test("falha no envio retorna 502 genérico e não vaza detalhes", async () => {
   const logged = [];
   const logger = { error: (...args) => logged.push(args.join(" ")) };
   await withServer(
@@ -130,7 +131,7 @@ test("falha de SMTP retorna 502 genérico e não vaza detalhes", async () => {
       const res = await post(url, validBody);
       assert.equal(res.status, 502);
       const text = await res.text();
-      assert.doesNotMatch(text, /EAUTH|senha|dono@example/);
+      assert.doesNotMatch(text, /RESEND_|senha|dono@example/);
       assert.equal(logged.length, 1);
       assert.doesNotMatch(logged[0], /senha|maria@example/);
     }

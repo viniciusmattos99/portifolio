@@ -44,6 +44,8 @@ O `npm audit` mostrou falhas em `express@4.21.2` e nas dependências dele: `prox
 
 Além disso, o corpo da requisição é limitado a 10 KB e só `application/json` é aceito.
 
+**Atualização (10/12/2026):** o plano gratuito do Render bloqueia SMTP de saída (portas 25, 465 e 587), o que travava o envio. O backend passou a usar a API HTTPS do Resend, e o `nodemailer` foi removido. As referências a SMTP abaixo descrevem a auditoria original.
+
 ### 4. Sem rate limit (Alta)
 Qualquer pessoa podia disparar milhares de e-mails pela sua conta iCloud. Isso enche a caixa de entrada e pode bloquear a conta.
 **Correção:**
@@ -60,7 +62,7 @@ O e-mail do visitante entrava cru no cabeçalho `Reply-To`. Com `\r\n` no valor,
 **Correção:**
 - quebras de linha em nome e e-mail são rejeitadas;
 - o e-mail precisa passar pelo regex;
-- o `replyTo` é montado como objeto, e o nodemailer codifica o valor.
+- o endereço vai no campo `reply_to` do JSON enviado à API do Resend, sem montar cabeçalhos à mão.
 
 ### 7. Vazamento em logs (Média)
 `console.error(error)` gravava o objeto de erro completo do SMTP, que pode conter dados da conexão e da mensagem.
@@ -90,8 +92,8 @@ Se quiser oferecer o CV para download, publique uma versão sem telefone e ender
   - envia `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `CSP` e `Cache-Control: no-store`;
   - rotas desconhecidas retornam 404 JSON;
   - `express.static("public")` foi removido;
-  - o transporter SMTP é criado uma vez, e não a cada requisição;
-  - o servidor não inicia se faltar `EMAIL_USER` ou `EMAIL_PASS`.
+  - o cliente de envio (API do Resend) é criado uma vez, e não a cada requisição, e cada envio tem timeout de 10 s;
+  - o servidor não inicia se faltar `RESEND_API_KEY` ou `EMAIL_TO`.
 - **Frontend:**
   - CSP via `<meta>` (`script-src 'self'`, `connect-src` limitado à API);
   - scripts e `onclick` inline foram removidos;
@@ -103,7 +105,7 @@ Não há banco de dados nem consultas SQL/NoSQL no projeto. Não existe vetor de
 
 ### 14. Segredos
 - O `backend/.env` nunca foi commitado (histórico verificado). `.env` e `.env.*` estão no `.gitignore`; só o `.env.example`, sem valores reais, é versionado.
-- Use uma **senha de app** do iCloud em `EMAIL_PASS`, não a senha da Apple ID. Revogue e gere outra se ela tiver sido compartilhada.
+- A `RESEND_API_KEY` fica só nas variáveis de ambiente do Render e no `.env` local. Se vazar, revogue em resend.com/api-keys e gere outra. A senha de app do iCloud usada antes no SMTP não é mais necessária: revogue-a.
 - A URL da API (`portifolio-d35v.onrender.com`) aparece no JavaScript público. Isso é inevitável e não é segredo: a proteção vem do rate limit e da validação.
 - Os commits do Git trazem o e-mail do autor. Se preferir não expô-lo, use o e-mail `noreply` do GitHub em `git config user.email`.
 

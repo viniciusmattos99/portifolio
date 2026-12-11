@@ -4,19 +4,21 @@ const test = require("node:test");
 const assert = require("node:assert/strict");
 const { loadConfig, parseList } = require("../src/config");
 
-test("falha quando credenciais obrigatórias estão ausentes", () => {
-  assert.throws(() => loadConfig({}), /EMAIL_USER, EMAIL_PASS/);
-  assert.throws(() => loadConfig({ EMAIL_USER: "a@b.com" }), /EMAIL_PASS/);
+test("falha quando variáveis obrigatórias estão ausentes", () => {
+  assert.throws(() => loadConfig({}), /RESEND_API_KEY, EMAIL_TO/);
+  assert.throws(() => loadConfig({ RESEND_API_KEY: "re_x" }), /EMAIL_TO/);
 });
 
 test("aplica defaults e lê listas de origens", () => {
   const config = loadConfig({
-    EMAIL_USER: "a@b.com",
-    EMAIL_PASS: "segredo",
+    RESEND_API_KEY: "re_segredo",
+    EMAIL_TO: "a@b.com",
     ALLOWED_ORIGINS: " https://site.com , http://localhost:5500 ,",
   });
   assert.equal(config.port, 3000);
   assert.equal(config.emailTo, "a@b.com");
+  assert.equal(config.resendApiKey, "re_segredo");
+  assert.equal(config.emailFrom, "Portfólio <onboarding@resend.dev>");
   assert.equal(config.trustProxy, false);
   assert.deepEqual(config.allowedOrigins, ["https://site.com", "http://localhost:5500"]);
 });
@@ -43,8 +45,8 @@ test("normalizeOrigin tolera barra final, maiúsculas, aspas e caminho", () => {
 
 test("loadConfig normaliza ALLOWED_ORIGINS", () => {
   const config = loadConfig({
-    EMAIL_USER: "a@b.com",
-    EMAIL_PASS: "x",
+    RESEND_API_KEY: "re_x",
+    EMAIL_TO: "a@b.com",
     ALLOWED_ORIGINS: "https://site.netlify.app/, HTTP://LOCALHOST:5500",
   });
   assert.deepEqual(config.allowedOrigins, ["https://site.netlify.app", "http://localhost:5500"]);
