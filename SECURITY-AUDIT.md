@@ -104,7 +104,7 @@ Não há banco de dados nem consultas SQL/NoSQL no projeto. Não existe vetor de
 ### 14. Segredos
 - O `backend/.env` nunca foi commitado (histórico verificado). `.env` e `.env.*` estão no `.gitignore`; só o `.env.example`, sem valores reais, é versionado.
 - Use uma **senha de app** do iCloud em `EMAIL_PASS`, não a senha da Apple ID. Revogue e gere outra se ela tiver sido compartilhada.
-- A URL da API (`portifolio-x43c.onrender.com`) aparece no JavaScript público. Isso é inevitável e não é segredo: a proteção vem do rate limit e da validação.
+- A URL da API (`portifolio-d35v.onrender.com`) aparece no JavaScript público. Isso é inevitável e não é segredo: a proteção vem do rate limit e da validação.
 - Os commits do Git trazem o e-mail do autor. Se preferir não expô-lo, use o e-mail `noreply` do GitHub em `git config user.email`.
 
 ## Ações pendentes (fora do código)

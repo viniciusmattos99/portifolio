@@ -5,7 +5,7 @@
   const isLocal = ["localhost", "127.0.0.1"].includes(window.location.hostname);
   const API_URL = isLocal
     ? "http://localhost:3000/enviarEmail"
-    : "https://portifolio-x43c.onrender.com/enviarEmail";
+    : "https://portifolio-d35v.onrender.com/enviarEmail";
 
   const EMAIL_REGEX = /^[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}$/;
   const REQUEST_TIMEOUT_MS = 20000;
